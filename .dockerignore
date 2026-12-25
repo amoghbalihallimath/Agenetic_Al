@@ -1,0 +1,11 @@
+venv/
+agentic-venv/
+__pycache__/
+*.pyc
+.git/
+species_vectors.pkl
+data/Fish_Dataset/
+data/NA_Fish_Dataset/
+data/processed/
+data/real_test/
+data/eval_features_clip.npz

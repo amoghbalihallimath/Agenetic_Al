@@ -1,0 +1,37 @@
+{
+  "selected_model": "linear_clip",
+  "selected_variant": "linear_wd0.0001_bal0",
+  "backbone": "CLIP ViT-B/32",
+  "weights_file": "data/linear_classifier.npz",
+  "reference_index_file": "data/reference_vectors.npz",
+  "score_type": "calibrated_probability",
+  "temperature": 0.40761,
+  "rejection_threshold": 0.65,
+  "uncertain_upper_threshold": 0.8,
+  "uncertain_margin_threshold": 0.15,
+  "classes": [
+    "Black Sea Sprat",
+    "Gilt-Head Bream",
+    "Hourse Mackerel",
+    "Moon_jellyfish",
+    "Red Mullet",
+    "Red Sea Bream",
+    "Sea Bass",
+    "Sea Turtle",
+    "Shrimp",
+    "Striped Red Mullet",
+    "Trout",
+    "barrel_jellyfish",
+    "blue_jellyfish",
+    "compass_jellyfish",
+    "lions_mane_jellyfish",
+    "mauve_stinger_jellyfish",
+    "octopus"
+  ],
+  "calibration": {
+    "val_ece_before": 0.1358,
+    "val_ece_after": 0.0193,
+    "test_ece_after": 0.0123
+  },
+  "ood_proxy_note": "Leave-one-species-out proxy over the 17 dataset species (not real non-aquatic photos). Replace/supplement once data/real_test/ is populated."
+}

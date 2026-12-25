@@ -3,323 +3,1093 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aquatic Animal Identifier</title>
+  <title>AquaID — Aquatic Species Classifier & Benchmark Lab</title>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    :root {
+      --bg: #050d14;
+      --bg-2: #091825;
+      --panel: rgba(11, 27, 40, 0.86);
+      --surface: rgba(18, 41, 59, 0.72);
+      --surface-solid: #112638;
+      --border: rgba(148, 210, 235, 0.14);
+      --border-strong: rgba(56, 189, 248, 0.38);
+      --text: #eef7fc;
+      --muted: #8aa9bc;
+      --accent: #38bdf8;
+      --teal: #2dd4bf;
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.12);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.12);
+      --bad: #fb7185;
+      --bad-soft: rgba(251, 113, 133, 0.12);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --radius: 18px;
     }
-    
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(1000px 520px at 8% -12%, rgba(14, 165, 233, 0.2), transparent 60%),
+        radial-gradient(900px 520px at 95% 108%, rgba(45, 212, 191, 0.15), transparent 60%),
+        linear-gradient(180deg, #050d14 0%, #07131e 100%);
+      color: var(--text);
       min-height: 100vh;
-      padding: 20px;
+      line-height: 1.5;
+    }
+
+    .app {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    /* Top Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .brand {
       display: flex;
       align-items: center;
-      justify-content: center;
+      gap: 14px;
     }
-    
-    .container {
-      max-width: 500px;
-      width: 100%;
-      background: white;
-      border-radius: 20px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-      padding: 2.5rem;
-      animation: slideUp 0.5s ease-out;
+
+    .logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #0ea5e9, #14b8a6);
+      display: grid;
+      place-items: center;
+      font-size: 21px;
+      box-shadow: 0 10px 28px rgba(14, 165, 233, 0.32);
     }
-    
-    @keyframes slideUp {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+
+    h1 {
+      font-size: 1.45rem;
+      font-weight: 750;
+      letter-spacing: -0.025em;
     }
-    
-    h2 {
-      color: #2d3748;
-      font-size: 2rem;
-      margin-bottom: 0.5rem;
-      text-align: center;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+
+    .tagline {
+      color: var(--muted);
+      font-size: 0.86rem;
     }
-    
-    .subtitle {
-      text-align: center;
-      color: #718096;
-      margin-bottom: 2rem;
-      font-size: 0.95rem;
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
-    
-    .upload-area {
-      border: 2px dashed #cbd5e0;
-      border-radius: 12px;
-      padding: 2rem;
-      text-align: center;
-      transition: all 0.3s ease;
-      background: #f7fafc;
-      margin-bottom: 1.5rem;
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-2);
+      font-size: 0.77rem;
+      color: var(--muted);
+      font-family: var(--mono);
     }
-    
-    .upload-area:hover {
-      border-color: #667eea;
-      background: #edf2f7;
-    }
-    
-    input[type="file"] {
-      display: none;
-    }
-    
-    .file-label {
-      display: inline-block;
-      padding: 12px 24px;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      color: white;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 600;
-      transition: transform 0.2s, box-shadow 0.2s;
-      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
-    }
-    
-    .file-label:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
-    }
-    
-    .file-label:active {
-      transform: translateY(0);
-    }
-    
-    .file-name {
-      margin-top: 10px;
-      color: #4a5568;
-      font-size: 0.9rem;
-    }
-    
-    img {
-      max-width: 100%;
-      max-height: 300px;
-      display: block;
-      margin: 1.5rem auto;
-      border-radius: 12px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-      object-fit: contain;
-    }
-    
-    button {
-      width: 100%;
-      padding: 14px;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      color: white;
-      border: none;
+
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warn); }
+    .dot.online { background: var(--ok); box-shadow: 0 0 10px var(--ok); }
+    .dot.offline { background: var(--bad); }
+
+    .btn-ghost {
+      border: 1px solid var(--border);
+      background: var(--bg-2);
+      color: var(--text);
+      padding: 7px 14px;
       border-radius: 10px;
-      font-size: 1rem;
+      font-size: 0.83rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-ghost:hover {
+      background: var(--surface-solid);
+      border-color: var(--border-strong);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 12px;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 16px;
+      border-radius: 9px;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.2s, box-shadow 0.2s;
-      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
-      margin-top: 1rem;
+      transition: all 0.15s;
     }
-    
-    button:hover:not(:disabled) {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(45, 212, 191, 0.18));
+      color: var(--text);
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.35);
     }
-    
-    button:active:not(:disabled) {
-      transform: translateY(0);
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Main Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1.22fr;
+      gap: 20px;
+      align-items: start;
     }
-    
-    button:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
     }
-    
-    .results {
-      margin-top: 2rem;
-      padding: 1.5rem;
-      background: linear-gradient(135deg, #f0f4ff 0%, #e6f0ff 100%);
+
+    .card {
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.32);
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .eyebrow {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .mono { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
+
+    /* Mode Switcher */
+    .mode-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .mode-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 11px;
+      padding: 9px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .mode-btn .m-title { font-size: 0.8rem; font-weight: 650; color: var(--text); }
+    .mode-btn .m-sub { font-size: 0.69rem; margin-top: 2px; }
+    .mode-btn.active {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.24), rgba(45, 212, 191, 0.18));
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    /* Dropzone */
+    .dropzone {
+      border: 2px dashed rgba(148, 210, 235, 0.26);
+      border-radius: 14px;
+      padding: 22px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: rgba(16, 39, 57, 0.35);
+      min-height: 270px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .dropzone.dragover {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+    }
+    .dropzone input { display: none; }
+
+    .upload-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 15px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 23px;
+      margin: 0 auto 10px;
+    }
+
+    .preview-img {
+      max-width: 100%;
+      max-height: 310px;
       border-radius: 12px;
-      border-left: 4px solid #667eea;
-      animation: fadeIn 0.5s ease-out;
+      object-fit: contain;
+      border: 1px solid var(--border);
+      background: #03090f;
     }
-    
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-      }
-      to {
-        opacity: 1;
-      }
-    }
-    
-    .result-item {
-      margin: 12px 0;
-      padding: 8px 0;
-      border-bottom: 1px solid rgba(102, 126, 234, 0.1);
-    }
-    
-    .result-item:last-child {
-      border-bottom: none;
-    }
-    
-    .result-label {
-      font-weight: 600;
-      color: #2d3748;
-      display: inline-block;
-      min-width: 120px;
-    }
-    
-    .result-value {
-      color: #4a5568;
-    }
-    
-    .scientific-name {
-      font-style: italic;
-      color: #667eea;
-    }
-    
-    .confidence {
+
+    .btn-primary {
+      width: 100%;
+      margin-top: 14px;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 12px;
+      font-size: 0.95rem;
       font-weight: 700;
-      font-size: 1.1rem;
-      color: #667eea;
+      color: #031520;
+      background: linear-gradient(135deg, #38bdf8, #2dd4bf);
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.15s, box-shadow 0.15s;
+      box-shadow: 0 10px 26px rgba(56, 189, 248, 0.26);
+    }
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(56, 189, 248, 0.36);
+    }
+    .btn-primary:disabled { opacity: 0.42; cursor: not-allowed; box-shadow: none; }
+
+    /* Result Banner */
+    .status-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      border: 1px solid transparent;
+    }
+    .status-banner.ok { background: var(--ok-soft); border-color: rgba(52, 211, 153, 0.35); }
+    .status-banner.warn { background: var(--warn-soft); border-color: rgba(251, 191, 36, 0.35); }
+    .status-banner.bad { background: var(--bad-soft); border-color: rgba(251, 113, 133, 0.38); }
+
+    .badge-inline {
       display: inline-block;
-      padding: 4px 12px;
-      background: white;
-      border-radius: 6px;
-      box-shadow: 0 2px 8px rgba(102, 126, 234, 0.2);
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      letter-spacing: 0.05em;
     }
-    
-    .loading {
-      text-align: center;
-      color: #667eea;
-      font-weight: 600;
-      padding: 2rem;
+    .ok .badge-inline { background: rgba(52, 211, 153, 0.2); color: #6ee7b7; }
+    .warn .badge-inline { background: rgba(251, 191, 36, 0.2); color: #fde68a; }
+    .bad .badge-inline { background: rgba(251, 113, 133, 0.2); color: #fda4af; }
+
+    .species-name { font-size: 1.48rem; font-weight: 750; letter-spacing: -0.025em; line-height: 1.2; }
+    .sci-name { font-style: italic; color: var(--muted); font-size: 0.9rem; margin-top: 2px; }
+
+    .big-score { text-align: right; font-family: var(--mono); }
+    .big-score .val { font-size: 1.55rem; font-weight: 800; }
+    .big-score .lbl { font-size: 0.67rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+    /* Mode compare strip */
+    .compare-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
     }
-    
-    .error {
-      color: #e53e3e;
-      text-align: center;
-      padding: 1rem;
-      background: #fed7d7;
-      border-radius: 8px;
-      border-left: 4px solid #e53e3e;
+    .cmp-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .cmp-box:hover { border-color: var(--border-strong); }
+    .cmp-box.active { border-color: var(--accent); background: rgba(56, 189, 248, 0.12); }
+    .cmp-box .k { font-family: var(--mono); font-size: 0.68rem; color: var(--muted); text-transform: uppercase; }
+    .cmp-box .v { font-size: 0.8rem; font-weight: 650; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* OOD Gauge */
+    .ood-gauge {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+    .ood-head { display: flex; justify-content: space-between; font-size: 0.78rem; margin-bottom: 7px; }
+    .gauge-track {
+      position: relative;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(251,113,133,0.45) 0%, rgba(251,113,133,0.18) 50%, rgba(52,211,153,0.18) 50%, rgba(52,211,153,0.5) 100%);
+    }
+    .gauge-zero {
+      position: absolute;
+      left: 50%;
+      top: -3px;
+      bottom: -3px;
+      width: 2px;
+      background: rgba(255, 255, 255, 0.55);
+    }
+    .gauge-marker {
+      position: absolute;
+      top: 50%;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #fff;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 10px rgba(255,255,255,0.7);
+      transition: left 0.3s ease;
+    }
+
+    /* Metadata */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .meta-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+    .meta-box .k { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .meta-box .v { font-size: 0.85rem; margin-top: 2px; }
+
+    /* Top 3 Bars */
+    .bars { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+    .bar-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+    .bar-head { display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 600; margin-bottom: 5px; }
+    .bar-track { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0ea5e9, #2dd4bf);
+      transition: width 0.35s ease;
+    }
+    .bar-sub { margin-top: 4px; font-size: 0.72rem; color: var(--muted); font-family: var(--mono); }
+
+    /* Closest Reference Photos */
+    .ref-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 14px; }
+    .ref-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: border-color 0.15s;
+    }
+    .ref-card:hover { border-color: var(--accent); }
+    .ref-card img { width: 100%; height: 88px; object-fit: cover; display: block; background: #03090f; }
+    .ref-card .cap { padding: 6px 8px; font-size: 0.72rem; }
+    .ref-card .sim { color: var(--accent); font-family: var(--mono); }
+
+    .warnings { margin-bottom: 12px; display: flex; flex-direction: column; gap: 6px; }
+    .warn-item {
+      background: var(--warn-soft);
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      color: #fde68a;
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 0.81rem;
+    }
+
+    .explanation {
+      font-size: 0.84rem;
+      color: var(--muted);
+      background: rgba(3, 9, 15, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .empty-state { text-align: center; padding: 72px 24px; color: var(--muted); }
+
+    /* History */
+    .history { margin-top: 20px; }
+    .history-list { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; }
+    .hist-item {
+      min-width: 162px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      transition: border-color 0.15s;
+    }
+    .hist-item:hover { border-color: var(--accent); }
+    .hist-item img { width: 42px; height: 42px; border-radius: 8px; object-fit: cover; }
+    .hist-item .h-name { font-size: 0.8rem; font-weight: 600; max-width: 96px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hist-item .h-score { font-size: 0.7rem; color: var(--muted); font-family: var(--mono); }
+
+    /* Benchmarks Tab */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 860px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .kpi .k-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .kpi .k-val { font-size: 1.7rem; font-weight: 800; font-family: var(--mono); margin: 4px 0; color: var(--text); }
+    .kpi .k-sub { font-size: 0.78rem; color: var(--teal); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); }
+    td.num, th.num { text-align: right; font-family: var(--mono); }
+    tr.highlight { background: rgba(56, 189, 248, 0.08); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 8, 14, 0.76);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      max-width: 720px;
+      width: 100%;
+      max-height: 82vh;
+      overflow-y: auto;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .filter-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0; }
+    .filter-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+    .filter-pill.active { background: var(--accent); color: #031520; border-color: var(--accent); font-weight: 700; }
+    .sp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 10px; }
+    .sp-item { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+    .sp-item .n { font-weight: 650; font-size: 0.87rem; }
+    .sp-item .s { font-style: italic; font-size: 0.75rem; color: var(--muted); }
+    .sp-item .t { font-size: 0.68rem; color: var(--accent); margin-top: 4px; text-transform: uppercase; font-family: var(--mono); }
+
+    .error-box {
+      background: var(--bad-soft);
+      border: 1px solid rgba(251, 113, 133, 0.35);
+      color: #fecaca;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.88rem;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h2>Aquatic Animal Identifier</h2>
-    <p class="subtitle">Upload an image to identify the aquatic species</p>
-    
-    <form id="uploadForm">
-      <div class="upload-area">
-        <label for="fileInput" class="file-label">Choose Image</label>
-        <input type="file" id="fileInput" name="file" accept="image/*" required />
-        <div class="file-name" id="fileName"></div>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="logo">🐟</div>
+        <div>
+          <h1>AquaID</h1>
+          <div class="tagline">CLIP ViT-B/32 · Domain-Shift Diagnostics · Negative-Prompt OOD Gate</div>
+        </div>
       </div>
-      
-      <img id="preview" style="display:none;" />
-      
-      <button type="submit" id="submitBtn">Identify Species</button>
-    </form>
-    
-    <div id="results" style="display:none;"></div>
+      <div class="header-right">
+        <div class="pill"><span class="dot" id="healthDot"></span><span id="healthText">checking api…</span></div>
+        <button class="btn-ghost" id="speciesBtn" type="button">17 Species</button>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="identify" type="button">Identify</button>
+      <button class="tab-btn" data-tab="benchmarks" type="button">Benchmarks & Insights</button>
+    </div>
+
+    <!-- TAB 1: IDENTIFY -->
+    <section class="view active" id="view-identify">
+      <div class="grid">
+        <div class="card">
+          <div class="card-head">
+            <span class="eyebrow">Model Mode</span>
+            <span class="mono">switch re-runs live</span>
+          </div>
+          <div class="mode-group" id="modeGroup">
+            <button class="mode-btn active" data-mode="zeroshot" type="button">
+              <div class="m-title">Zero-Shot CLIP</div>
+              <div class="m-sub">best on web photos</div>
+            </button>
+            <button class="mode-btn" data-mode="hybrid" type="button">
+              <div class="m-title">Hybrid 50/50</div>
+              <div class="m-sub">linear + zero-shot</div>
+            </button>
+            <button class="mode-btn" data-mode="linear" type="button">
+              <div class="m-title">Studio Linear</div>
+              <div class="m-sub">tray-only probe</div>
+            </button>
+          </div>
+
+          <label class="dropzone" id="dropzone" for="fileInput">
+            <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/bmp" />
+            <div id="dropPrompt">
+              <div class="upload-icon">↑</div>
+              <div style="font-weight:650;">Drop an aquatic photo here</div>
+              <div class="mono" style="margin-top:4px;">Click to browse · Ctrl+V to paste · max 10 MB</div>
+            </div>
+            <img id="preview" class="preview-img" style="display:none;" alt="Uploaded preview" />
+            <div id="fileMeta" class="mono"></div>
+          </label>
+
+          <button class="btn-primary" id="identifyBtn" type="button" disabled>Identify Species</button>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="eyebrow">Analysis</span>
+            <span class="mono" id="latencyLabel">—</span>
+          </div>
+          <div id="resultBody" class="empty-state">
+            <div style="font-size:2rem; opacity:0.65; margin-bottom:8px;">◎</div>
+            <div>Upload any fish, jellyfish, turtle, shrimp, or non-aquatic photo to compare <strong>Zero-Shot CLIP</strong>, <strong>Hybrid</strong>, and <strong>Studio Linear</strong> live.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card history" id="historyCard" style="display:none;">
+        <div class="card-head" style="margin-bottom:10px;"><span class="eyebrow">Session History</span></div>
+        <div class="history-list" id="historyList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: BENCHMARKS -->
+    <section class="view" id="view-benchmarks">
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="card" style="margin-bottom:18px;">
+        <div class="card-head">
+          <span class="eyebrow">In-Domain Test (n=323) vs Real External Web Test (n=20 in + 10 OOD)</span>
+          <span class="mono">live from /metrics</span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table id="compareTable">
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th class="num">ID Test Acc</th>
+                <th class="num">ID Macro F1</th>
+                <th class="num">Real Web Acc</th>
+                <th class="num">Real OOD False Accepts</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:18px;">
+        <div class="card-head">
+          <span class="eyebrow">OOD Detector Benchmark (Real External Test: 20 in vs 10 OOD)</span>
+          <span class="mono">higher AUROC = better</span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table id="oodTable">
+            <thead>
+              <tr>
+                <th>Detector</th>
+                <th class="num">AUROC</th>
+                <th class="num">FPR@95%TPR</th>
+                <th class="num">In-Mean</th>
+                <th class="num">OOD-Mean</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div class="card-head"><span class="eyebrow">Data Audit & Hygiene</span></div>
+          <div id="auditSummary" style="font-size:0.88rem; color:var(--muted);"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><span class="eyebrow">Honest Limitations</span></div>
+          <ul style="font-size:0.87rem; color:var(--muted); padding-left:18px; display:flex; flex-direction:column; gap:6px;">
+            <li><strong>Studio-tray shift:</strong> Fish training images come from <code>NA_Fish_Dataset</code> trays; <code>Zero-Shot CLIP</code> generalizes far better to real web photos (70% vs 25%).</li>
+            <li><strong><code>octopus</code> diver photos:</strong> 55 of 98 rejected validation octopuses triggered <code>"a photo of a person or human"</code>, explaining why overall ID accuracy fell even though Macro F1 stayed 0.908.</li>
+            <li><strong>Small external test set:</strong> <code>real_test/</code> currently has 30 verified external photos (20 in-species + 10 OOD).</li>
+            <li><strong>Pending benchmarks:</strong> BioCLIP (needs <code>open_clip_torch</code> + network) and live Vision-LLM agent evaluation (needs Ollama <code>llava</code> or OpenAI-compatible API).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
   </div>
-  
+
+  <!-- Species Modal -->
+  <div class="modal-backdrop" id="speciesModal">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3>17 Supported Species</h3>
+        <button class="btn-ghost" id="closeModalBtn" type="button">Close</button>
+      </div>
+      <div class="filter-row" id="speciesFilters"></div>
+      <div class="sp-grid" id="speciesGrid">Loading…</div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal for reference photos -->
+  <div class="modal-backdrop" id="lightboxModal">
+    <div class="modal" style="max-width:520px; text-align:center;">
+      <img id="lightboxImg" style="max-width:100%; max-height:60vh; border-radius:12px;" alt="" />
+      <div id="lightboxCap" class="mono" style="margin-top:10px;"></div>
+    </div>
+  </div>
+
   <script>
-    const fileInput = document.getElementById('fileInput');
-    const preview = document.getElementById('preview');
-    const form = document.getElementById('uploadForm');
-    const resultsDiv = document.getElementById('results');
-    const fileNameDiv = document.getElementById('fileName');
-    const submitBtn = document.getElementById('submitBtn');
+    const API_BASE = "http://localhost:8000";
+    const fileInput = document.getElementById("fileInput");
+    const dropzone = document.getElementById("dropzone");
+    const dropPrompt = document.getElementById("dropPrompt");
+    const preview = document.getElementById("preview");
+    const fileMeta = document.getElementById("fileMeta");
+    const identifyBtn = document.getElementById("identifyBtn");
+    const resultBody = document.getElementById("resultBody");
+    const latencyLabel = document.getElementById("latencyLabel");
+    const historyCard = document.getElementById("historyCard");
+    const historyList = document.getElementById("historyList");
+    const healthDot = document.getElementById("healthDot");
+    const healthText = document.getElementById("healthText");
+    const speciesModal = document.getElementById("speciesModal");
+    const speciesGrid = document.getElementById("speciesGrid");
+    const speciesFilters = document.getElementById("speciesFilters");
+    const lightboxModal = document.getElementById("lightboxModal");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxCap = document.getElementById("lightboxCap");
 
-    fileInput.addEventListener('change', function () {
-      const file = fileInput.files[0];
-      if (file) {
-        fileNameDiv.textContent = file.name;
-        const reader = new FileReader();
-        reader.onload = function (e) {
-          preview.src = e.target.result;
-          preview.style.display = 'block';
-        };
-        reader.readAsDataURL(file);
-      } else {
-        preview.style.display = 'none';
-        fileNameDiv.textContent = '';
-      }
-      resultsDiv.style.display = 'none';
+    let selectedFile = null;
+    let selectedDataUrl = null;
+    let currentMode = "zeroshot";
+    let allSpecies = [];
+    let metricsLoaded = false;
+    const history = [];
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(`view-${btn.dataset.tab}`).classList.add("active");
+        if (btn.dataset.tab === "benchmarks" && !metricsLoaded) loadBenchmarks();
+      });
     });
 
-    form.addEventListener('submit', async function (e) {
-      e.preventDefault();
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Identifying...';
-      resultsDiv.style.display = 'block';
-      resultsDiv.innerHTML = '<div class="loading">🔍 Analyzing image...</div>';
-      
-      const file = fileInput.files[0];
-      if (!file) {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Identify Species';
-        return;
-      }
-      
-      const formData = new FormData();
-      formData.append('file', file);
-      
+    // Mode switcher
+    function setMode(mode, rerun = true) {
+      currentMode = mode;
+      document.querySelectorAll(".mode-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.mode === mode);
+      });
+      if (rerun && selectedFile) runClassification(false);
+    }
+    document.querySelectorAll(".mode-btn").forEach(b => {
+      b.addEventListener("click", () => setMode(b.dataset.mode, true));
+    });
+
+    async function checkHealth() {
       try {
-        const response = await fetch('http://localhost:8000/upload', {
-          method: 'POST',
-          body: formData
+        const res = await fetch(`${API_BASE}/health`);
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        healthDot.className = "dot online";
+        healthText.textContent = `api online · v${data.version}`;
+      } catch {
+        healthDot.className = "dot offline";
+        healthText.textContent = "api offline";
+      }
+    }
+
+    function setFile(file) {
+      if (!file) return;
+      selectedFile = file;
+      const reader = new FileReader();
+      reader.onload = e => {
+        selectedDataUrl = e.target.result;
+        preview.src = selectedDataUrl;
+        preview.style.display = "block";
+        dropPrompt.style.display = "none";
+        fileMeta.textContent = `${file.name} · ${(file.size / 1024).toFixed(1)} KB`;
+      };
+      reader.readAsDataURL(file);
+      identifyBtn.disabled = false;
+    }
+
+    fileInput.addEventListener("change", () => setFile(fileInput.files[0]));
+    ["dragenter", "dragover"].forEach(evt => {
+      dropzone.addEventListener(evt, e => { e.preventDefault(); dropzone.classList.add("dragover"); });
+    });
+    ["dragleave", "drop"].forEach(evt => {
+      dropzone.addEventListener(evt, e => { e.preventDefault(); dropzone.classList.remove("dragover"); });
+    });
+    dropzone.addEventListener("drop", e => { if (e.dataTransfer.files[0]) setFile(e.dataTransfer.files[0]); });
+    window.addEventListener("paste", e => {
+      const item = [...(e.clipboardData?.items || [])].find(i => i.type.startsWith("image/"));
+      if (item && item.getAsFile()) setFile(item.getAsFile());
+    });
+
+    function renderResult(data) {
+      resultBody.className = "";
+      latencyLabel.textContent = `${data.total_latency_ms ?? data.latency_ms ?? "?"} ms · ${data.mode}`;
+
+      const statusClass = data.rejected ? "bad" : (data.is_uncertain ? "warn" : "ok");
+      const statusLabel = data.rejected ? "REJECTED / OOD" : (data.is_uncertain ? "UNCERTAIN" : "IDENTIFIED");
+
+      const warningsHtml = (data.quality_warnings || []).length
+        ? `<div class="warnings">${data.quality_warnings.map(w => `<div class="warn-item">⚠ ${esc(w)}</div>`).join("")}</div>`
+        : "";
+
+      const cmp = data.mode_comparison || {};
+      const others = ["zeroshot", "hybrid", "linear"].filter(m => m !== data.mode && cmp[m]);
+      const disagrees = others.some(m => cmp[m].species !== data.species);
+      const cmpHtml = disagrees ? `
+        <div class="explanation" style="margin-bottom:14px; border-color:rgba(251,191,36,0.28); color:#fde68a;">
+          <strong>Domain-shift note:</strong>
+          ${others.map(m => `${m === "zeroshot" ? "Zero-Shot" : (m === "hybrid" ? "Hybrid" : "Linear")} predicts <strong>${esc(cmp[m].species)}</strong> (${(cmp[m].probability * 100).toFixed(1)}%)`).join(" · ")}
+        </div>
+      ` : "";
+
+      let gaugeHtml = "";
+      if (data.ood_margin != null) {
+        const clamped = Math.max(-0.1, Math.min(0.1, data.ood_margin));
+        const pct = ((clamped + 0.1) / 0.2) * 100;
+        const sign = data.ood_margin >= 0 ? "+" : "";
+        gaugeHtml = `
+          <div class="ood-gauge">
+            <div class="ood-head">
+              <span style="font-weight:600;">OOD Text Gate</span>
+              <span class="mono" style="color:${data.ood_passed ? "var(--ok)" : "var(--bad)"};">
+                ${data.ood_passed ? "PASS" : "BLOCK"} (${sign}${data.ood_margin.toFixed(3)}) · neg: ${esc(data.ood_closest_negative || "—")}
+              </span>
+            </div>
+            <div class="gauge-track">
+              <div class="gauge-zero"></div>
+              <div class="gauge-marker" style="left:${pct}%;"></div>
+            </div>
+          </div>
+        `;
+      }
+
+      const metaHtml = data.rejected ? "" : `
+        <div class="meta-grid">
+          <div class="meta-box"><div class="k">Type</div><div class="v">${esc(data.type || "—")}</div></div>
+          <div class="meta-box"><div class="k">Diet</div><div class="v">${esc(data.diet || "—")}</div></div>
+          <div class="meta-box" style="grid-column:1 / -1;"><div class="k">Habitat</div><div class="v">${esc(data.habitat || "—")}</div></div>
+        </div>
+      `;
+
+      const barsHtml = (data.top_candidates || []).map(c => {
+        const pct = (c.probability * 100).toFixed(1);
+        const lin = c.linear_probability != null ? `lin ${(c.linear_probability * 100).toFixed(1)}%` : "";
+        const zs = c.zeroshot_probability != null ? ` · zs ${(c.zeroshot_probability * 100).toFixed(1)}%` : "";
+        return `
+          <div class="bar-row">
+            <div class="bar-head"><span>${esc(c.species)}</span><span class="mono">${pct}%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, c.probability * 100)}%;"></div></div>
+            <div class="bar-sub">${lin}${zs}</div>
+          </div>
+        `;
+      }).join("");
+
+      const refsHtml = (data.similar_examples || []).length ? `
+        <div class="eyebrow" style="margin-bottom:8px;">Closest Reference Photos</div>
+        <div class="ref-strip">
+          ${data.similar_examples.map(r => `
+            <div class="ref-card" data-src="${API_BASE}${esc(r.image_url)}" data-cap="${esc(r.species)} · cos ${Number(r.cosine_similarity).toFixed(3)}">
+              <img src="${API_BASE}${esc(r.image_url)}" alt="${esc(r.species)}" loading="lazy" />
+              <div class="cap">
+                <div style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(r.species)}</div>
+                <div class="sim">cos ${Number(r.cosine_similarity).toFixed(3)}</div>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      ` : "";
+
+      resultBody.innerHTML = `
+        <div class="status-banner ${statusClass}">
+          <div>
+            <span class="badge-inline">${statusLabel}</span>
+            <div class="species-name">${esc(data.species)}</div>
+            <div class="sci-name">${esc(data.scientific_name || (data.rejected ? "Outside supported species or unclear image" : ""))}</div>
+          </div>
+          <div class="big-score">
+            <div class="val">${Number(data.confidence ?? 0).toFixed(1)}%</div>
+            <div class="lbl">${esc((data.score_type || "score").replace("_", " "))}</div>
+          </div>
+        </div>
+        ${warningsHtml}
+        ${cmpHtml}
+        ${gaugeHtml}
+        ${metaHtml}
+        <div class="eyebrow" style="margin-bottom:7px;">Top 3 Candidates</div>
+        <div class="bars">${barsHtml}</div>
+        ${refsHtml}
+        <div class="explanation">${esc(data.explanation || "")}</div>
+      `;
+
+      resultBody.querySelectorAll(".ref-card").forEach(el => {
+        el.addEventListener("click", () => {
+          lightboxImg.src = el.dataset.src;
+          lightboxCap.textContent = el.dataset.cap;
+          lightboxModal.classList.add("open");
         });
-        
-        const data = await response.json();
-        
-        if (response.ok) {
-          resultsDiv.innerHTML = `
-            <div class="result-item">
-              <span class="result-label">Species:</span>
-              <span class="result-value">${data.species}</span>
-            </div>
-            <div class="result-item">
-              <span class="result-label">Scientific Name:</span>
-              <span class="result-value scientific-name">${data.scientific_name || 'N/A'}</span>
-            </div>
-            <div class="result-item">
-              <span class="result-label">Type:</span>
-              <span class="result-value">${data.type}</span>
-            </div>
-            <div class="result-item">
-              <span class="result-label">Habitat:</span>
-              <span class="result-value">${data.habitat || 'N/A'}</span>
-            </div>
-            <div class="result-item">
-              <span class="result-label">Confidence:</span>
-              <span class="confidence">${data.confidence}%</span>
-            </div>
-          `;
+      });
+    }
+
+    function renderHistory() {
+      if (!history.length) return;
+      historyCard.style.display = "block";
+      historyList.innerHTML = history.map((h, i) => `
+        <div class="hist-item" data-idx="${i}">
+          <img src="${h.img}" alt="" />
+          <div>
+            <div class="h-name">${esc(h.data.species)}</div>
+            <div class="h-score">${h.data.mode} · ${Number(h.data.confidence).toFixed(1)}%</div>
+          </div>
+        </div>
+      `).join("");
+      historyList.querySelectorAll(".hist-item").forEach(el => {
+        el.addEventListener("click", () => {
+          const item = history[Number(el.dataset.idx)];
+          preview.src = item.img;
+          preview.style.display = "block";
+          dropPrompt.style.display = "none";
+          renderResult(item.data);
+        });
+      });
+    }
+
+    async function runClassification(saveToHistory = true) {
+      if (!selectedFile) return;
+      identifyBtn.disabled = true;
+      identifyBtn.textContent = "Analyzing…";
+      const formData = new FormData();
+      formData.append("file", selectedFile);
+      formData.append("mode", currentMode);
+
+      try {
+        const res = await fetch(`${API_BASE}/upload`, { method: "POST", body: formData });
+        const data = await res.json();
+        if (!res.ok) {
+          resultBody.className = "";
+          resultBody.innerHTML = `<div class="error-box">Error: ${esc(data.detail || "Classification failed")}</div>`;
         } else {
-          resultsDiv.innerHTML = `<div class="error">Error: ${data.detail || 'Classification failed'}</div>`;
+          renderResult(data);
+          if (saveToHistory) {
+            history.unshift({ img: selectedDataUrl, data });
+            if (history.length > 8) history.pop();
+            renderHistory();
+          }
         }
-      } catch (err) {
-        resultsDiv.innerHTML = '<div class="error">Network error. Please check if the server is running.</div>';
+      } catch {
+        resultBody.className = "";
+        resultBody.innerHTML = `<div class="error-box">Could not reach API at ${esc(API_BASE)}.</div>`;
       } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Identify Species';
+        identifyBtn.disabled = false;
+        identifyBtn.textContent = "Identify Species";
+      }
+    }
+
+    identifyBtn.addEventListener("click", () => runClassification(true));
+
+    // Benchmarks Tab
+    async function loadBenchmarks() {
+      try {
+        const res = await fetch(`${API_BASE}/metrics`);
+        const m = await res.json();
+        metricsLoaded = true;
+
+        const base = m.baseline?.test || {};
+        const fin = m.model_comparison?.test_final || {};
+        const cal = m.model_comparison?.calibration || {};
+        const zo = m.zeroshot_ood || {};
+        const bio = m.bioclip_eval || null;
+        const rig = m.rigorous_eval || {};
+        const sp = m.clean_split || {};
+        const zsOodAuc = rig.ood_detectors?.clip_zeroshot_neg_margin?.auroc;
+
+        document.getElementById("kpiGrid").innerHTML = `
+          <div class="kpi">
+            <div class="k-label">Best Real Web Acc</div>
+            <div class="k-val">${bio ? Math.round(100 * bio.in_correct / bio.in_total) + "%" : (zo.zeroshot_gated ? Math.round(100 * zo.zeroshot_gated.in_correct / zo.zeroshot_gated.in_total) + "%" : "—")}</div>
+            <div class="k-sub">${bio ? "BioCLIP 16/20 (vs 5/20 linear)" : "Zero-Shot CLIP"}</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">Best OOD AUROC</div>
+            <div class="k-val">${zsOodAuc != null ? zsOodAuc.toFixed(3) : "—"}</div>
+            <div class="k-sub">vs 0.210 softmax · 0.565 Mahalanobis</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">Real OOD False Accepts</div>
+            <div class="k-val">${zo.zeroshot_gated ? zo.zeroshot_gated.ood_false_accept + "/" + zo.zeroshot_gated.ood_total : "—"}</div>
+            <div class="k-sub">down from 9/10 (90% → 10%)</div>
+          </div>
+          <div class="kpi">
+            <div class="k-label">Calibration (ECE)</div>
+            <div class="k-val">${cal.test_ece_after?.toFixed(3) ?? "—"}</div>
+            <div class="k-sub">val ${cal.val_ece_before?.toFixed(3)} → ${cal.val_ece_after?.toFixed(3)}</div>
+          </div>
+        `;
+
+        const rows = [
+          ["linear_only_p065", "Studio Linear (CLIP, p ≥ 0.65)", false],
+          ["zeroshot_raw", "Zero-Shot CLIP (no gate)", false],
+          ["zeroshot_gated", "Zero-Shot CLIP + OOD Gate (live default)", false],
+          ["hybrid_50_50_gated", "Hybrid 50/50 + OOD Gate", false],
+        ];
+        let tbodyHtml = rows.map(([key, label, hl]) => {
+          const r = zo[key];
+          if (!r) return "";
+          return `
+            <tr class="${hl ? "highlight" : ""}">
+              <td><strong>${label}</strong></td>
+              <td class="num">${(r.id_test_acc * 100).toFixed(2)}%</td>
+              <td class="num">${r.id_test_macro_f1.toFixed(4)}</td>
+              <td class="num">${r.in_correct}/${r.in_total} (${Math.round(100 * r.in_correct / r.in_total)}%)</td>
+              <td class="num">${r.ood_false_accept}/${r.ood_total} (${Math.round(100 * r.ood_false_accept / r.ood_total)}%)</td>
+            </tr>
+          `;
+        }).join("");
+        if (bio) {
+          tbodyHtml += `
+            <tr class="highlight">
+              <td><strong>Zero-Shot BioCLIP + OOD Gate ★</strong></td>
+              <td class="num">${(bio.id_test_acc * 100).toFixed(2)}%</td>
+              <td class="num">${bio.id_test_macro_f1.toFixed(4)}</td>
+              <td class="num">${bio.in_correct}/${bio.in_total} (${Math.round(100 * bio.in_correct / bio.in_total)}%)</td>
+              <td class="num">${bio.ood_false_accept}/${bio.ood_total} (${Math.round(100 * bio.ood_false_accept / bio.ood_total)}%)</td>
+            </tr>
+          `;
+        }
+        document.querySelector("#compareTable tbody").innerHTML = tbodyHtml;
+
+        const dets = rig.ood_detectors || {};
+        document.querySelector("#oodTable tbody").innerHTML = Object.entries(dets).map(([k, v]) => `
+          <tr class="${k === "clip_zeroshot_neg_margin" ? "highlight" : ""}">
+            <td><code>${k}</code></td>
+            <td class="num"><strong>${v.auroc.toFixed(4)}</strong></td>
+            <td class="num">${(v.fpr_at_95_tpr * 100).toFixed(1)}%</td>
+            <td class="num">${v.in_mean.toFixed(4)}</td>
+            <td class="num">${v.ood_mean.toFixed(4)}</td>
+          </tr>
+        `).join("");
+
+        document.getElementById("auditSummary").innerHTML = `
+          <p style="margin-bottom:8px;">Rebuilt from scratch (seed <code>${sp.seed}</code>) without overwriting original files:</p>
+          <ul style="padding-left:18px; display:flex; flex-direction:column; gap:5px;">
+            <li>Removed <strong>${sp.gt_masks_removed.toLocaleString()}</strong> segmentation mask images (<code> GT</code> folders).</li>
+            <li>Removed <strong>${sp.aug_files_removed.toLocaleString()}</strong> <code>aug-</code> files before splitting.</li>
+            <li>Removed <strong>${sp.exact_md5_dups_removed.toLocaleString()}</strong> exact MD5 duplicates (<code>Sea Turtle</code>: ${sp.sea_turtle_raw.toLocaleString()} → <strong>${sp.sea_turtle_unique}</strong> unique photos).</li>
+            <li>Grouped near-duplicates via <code>dHash &le; 2/64</code>: <strong>${sp.reference.toLocaleString()} ref / ${sp.validation} val / ${sp.test} test</strong> (${sp.total_unique.toLocaleString()} unique).</li>
+          </ul>
+        `;
+      } catch {
+        document.getElementById("kpiGrid").innerHTML = `<div class="error-box">Could not load metrics from ${API_BASE}/metrics.</div>`;
+      }
+    }
+
+    // Species Modal with Type Filters
+    function renderSpeciesGrid(typeFilter = "all") {
+      const list = typeFilter === "all" ? allSpecies : allSpecies.filter(s => s.type === typeFilter);
+      speciesGrid.innerHTML = list.map(s => `
+        <div class="sp-item">
+          <div class="n">${esc(s.name)}</div>
+          <div class="s">${esc(s.scientific_name)}</div>
+          <div class="t">${esc(s.type)}</div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("speciesBtn").addEventListener("click", async () => {
+      speciesModal.classList.add("open");
+      if (!allSpecies.length) {
+        try {
+          const res = await fetch(`${API_BASE}/species`);
+          const data = await res.json();
+          allSpecies = data.species || [];
+          const types = ["all", ...new Set(allSpecies.map(s => s.type))];
+          speciesFilters.innerHTML = types.map(t => `<button class="filter-pill ${t === "all" ? "active" : ""}" data-type="${t}" type="button">${t}</button>`).join("");
+          speciesFilters.querySelectorAll(".filter-pill").forEach(pill => {
+            pill.addEventListener("click", () => {
+              speciesFilters.querySelectorAll(".filter-pill").forEach(p => p.classList.remove("active"));
+              pill.classList.add("active");
+              renderSpeciesGrid(pill.dataset.type);
+            });
+          });
+          renderSpeciesGrid("all");
+        } catch {
+          speciesGrid.textContent = "Could not load species list.";
+        }
       }
     });
+
+    document.getElementById("closeModalBtn").addEventListener("click", () => speciesModal.classList.remove("open"));
+    speciesModal.addEventListener("click", e => { if (e.target === speciesModal) speciesModal.classList.remove("open"); });
+    lightboxModal.addEventListener("click", () => lightboxModal.classList.remove("open"));
+
+    checkHealth();
   </script>
 </body>
 </html>

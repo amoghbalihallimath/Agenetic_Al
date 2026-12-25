@@ -1,135 +1,113 @@
+"""Selective agent controller: invokes a vision LLM ONLY on uncertain cases."""
+
+from __future__ import annotations
+
 import json
 import logging
+import os
 import re
-from typing import Any, Dict, List, Optional
+import time
+from typing import Any, Callable, Dict, Optional
 
-from agent_tools import AgentToolset
-from llm_client import ask_llama
-
+from llm_client import ask_vision_llm
 
 LOGGER = logging.getLogger("aquatic_species.agentic_controller")
 
 
-SYSTEM_PROMPT = """You are an aquatic-species analyst with access to specialized tools.
+def parse_vision_decision(text: str, allowed_species: set[str]) -> Optional[Dict[str, str]]:
+    """Extract JSON decision {"species": ..., "reason": ...} from vision LLM output."""
+    match = re.search(r"\{.*\}", text, re.DOTALL)
+    if not match:
+        return None
+    try:
+        obj = json.loads(match.group(0))
+    except json.JSONDecodeError:
+        return None
+    species = str(obj.get("species", "")).strip()
+    reason = str(obj.get("reason", "")).strip()
+    if species == "UNCLEAR":
+        return {"species": "Unknown Species", "reason": reason or "Vision model requested a clearer photo."}
+    if species in allowed_species:
+        return {"species": species, "reason": reason}
+    return None
 
-TOOLS:
-1. extract_clip_features -> pass {"image_ref": "query_image"}
-2. retrieve_similar_species -> pass {"vector_id": "...", "top_k": 5}
-3. get_species_metadata -> pass {"species": "Sea Turtle"}
 
-FORMAT:
-Thought: describe reasoning
-Action: <tool_name>   # ONLY if you need a tool call
-ActionInput: { ...json... }
+class SelectiveVisionAgent:
+    """Runs the fast calibrated classifier first; escalates to a vision LLM only when uncertain."""
 
-After receiving the last observation, reply with:
-FinalAnswer: { "species": "...", "confidence": 88.5, "scientific_name": "...", "habitat": "...", "type": "...", "explanation": "..."}
+    def __init__(
+        self,
+        classifier: Any,
+        llm_enabled: Optional[bool] = None,
+        vision_fn: Callable[..., str] = ask_vision_llm,
+    ) -> None:
+        self.classifier = classifier
+        env_flag = os.getenv("AGENT_LLM_ENABLED", "true").strip().lower() in {"1", "true", "yes"}
+        self.llm_enabled = env_flag if llm_enabled is None else llm_enabled
+        self.vision_fn = vision_fn
 
-Keep JSON valid. Confidence is 0-100. Use the provided metadata fields if available."""
-
-
-class LLMAgenticController:
-    def __init__(self, model: str = "llama3.2:3b", max_steps: int = 6):
-        self.model = model
-        self.max_steps = max_steps
-        self.toolset = AgentToolset()
-
-    def run(self, image_bytes: bytes) -> Dict[str, Any]:
-        messages: List[Dict[str, Any]] = [
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {
-                "role": "user",
-                "content": (
-                    "Identify the aquatic species in the provided image. "
-                    "Refer to it as 'query_image' when using tools."
-                ),
-            },
-        ]
-
-        reasoning_trace: List[str] = []
-        context = {"query_image": image_bytes, "vector_id": None}
-
-        for step in range(self.max_steps):
-            response = ask_llama(messages, model=self.model)
-            content = response["message"]["content"]
-            reasoning_trace.append(content.strip())
-            messages.append({"role": "assistant", "content": content})
-
-            action = self._parse_action(content)
-            if action:
-                observation = self._execute_action(action, context)
-                messages.append({"role": "user", "content": f"Observation: {json.dumps(observation)}"})
-                continue
-
-            final_answer = self._parse_final_answer(content)
-            if final_answer:
-                final_answer["reasoning_chain"] = reasoning_trace
-                return final_answer
-
-        raise RuntimeError("LLM agent exceeded max steps without final answer.")
-
-    def _execute_action(self, action: Dict[str, Any], context: Dict[str, Any]) -> Dict[str, Any]:
-        name = action["name"]
-        params = action.get("params", {})
-
-        if name == "extract_clip_features":
-            result = self.toolset.extract_clip_features(context["query_image"])
-            context["vector_id"] = result["vector_id"]
-            return result
-
-        if name == "retrieve_similar_species":
-            vector_id = params.get("vector_id") or context.get("vector_id")
-            top_k = params.get("top_k", 5)
-            if not vector_id:
-                raise ValueError("retrieve_similar_species requires a vector_id.")
-            return self.toolset.retrieve_similar_species(vector_id, top_k=top_k)
-
-        if name == "get_species_metadata":
-            species = params.get("species")
-            if not species:
-                raise ValueError("get_species_metadata requires 'species' in ActionInput.")
-            return self.toolset.get_species_metadata(species)
-
-        raise ValueError(f"Unknown tool requested: {name}")
-
-    @staticmethod
-    def _parse_action(text: str) -> Optional[Dict[str, Any]]:
-        action_match = re.search(r"Action:\s*(\w+)", text)
-        if not action_match:
-            return None
-        name = action_match.group(1).strip()
-
-        input_match = re.search(r"ActionInput:\s*(\{.*\})", text, re.DOTALL)
-        params: Dict[str, Any] = {}
-        if input_match:
-            raw = input_match.group(1)
-            try:
-                params = json.loads(raw)
-            except json.JSONDecodeError:
-                LOGGER.warning("Failed to parse ActionInput JSON: %s", raw)
-        return {"name": name, "params": params}
-
-    @staticmethod
-    def _parse_final_answer(text: str) -> Optional[Dict[str, Any]]:
-        final_match = re.search(r"FinalAnswer:\s*(\{.*\})", text, re.DOTALL)
-        if not final_match:
-            return None
-        raw = final_match.group(1)
+    def run(self, image_bytes: bytes, mode: str = "zeroshot") -> Dict[str, Any]:
+        t0 = time.perf_counter()
         try:
-            result = json.loads(raw)
-            # Ensure required fields exist
-            defaults = {
-                "species": "Unknown",
-                "scientific_name": "",
-                "habitat": "",
-                "type": "unknown",
-                "confidence": 0.0,
-                "explanation": "",
-            }
-            for key, value in defaults.items():
-                result.setdefault(key, value)
-            return result
-        except json.JSONDecodeError:
-            LOGGER.error("Failed to parse FinalAnswer JSON: %s", raw)
-            return None
+            result = self.classifier.predict(image_bytes, mode=mode)
+        except TypeError:
+            result = self.classifier.predict(image_bytes)
+        result["agent_used"] = False
+        result["agent_reason"] = "confident_or_rejected"
+        result["llm_error"] = None
 
+        if not result["is_uncertain"]:
+            result["total_latency_ms"] = round((time.perf_counter() - t0) * 1000.0, 2)
+            return result
+
+        if not self.llm_enabled:
+            result["agent_reason"] = "uncertain_but_llm_disabled"
+            result["total_latency_ms"] = round((time.perf_counter() - t0) * 1000.0, 2)
+            return result
+
+        candidates = [c["species"] for c in result["top_candidates"]]
+        cand_list = "\n".join(
+            f"- {c['species']} (calibrated probability: {c['probability']:.2f})"
+            for c in result["top_candidates"]
+        )
+        prompt = (
+            "You are inspecting an uncertain aquatic animal photo. "
+            "Compare ONLY these top candidates:\n"
+            f"{cand_list}\n\n"
+            "If the photo clearly matches one of them, choose it. "
+            "If the photo is too blurry, ambiguous, or shows something else, reply with \"UNCLEAR\".\n"
+            'Respond ONLY with JSON: {"species": "<exact candidate name or UNCLEAR>", "reason": "<one short sentence>"}'
+        )
+
+        result["agent_used"] = True
+        try:
+            raw = self.vision_fn(prompt=prompt, image_bytes=image_bytes)
+            decision = parse_vision_decision(raw, set(candidates))
+            if decision is None:
+                result["agent_reason"] = "llm_unparseable_fallback"
+            else:
+                chosen = decision["species"]
+                result["agent_reason"] = f"vision_llm_chose_{chosen}"
+                if chosen == "Unknown Species":
+                    result["species"] = "Unknown Species"
+                    result["scientific_name"] = ""
+                    result["habitat"] = ""
+                    result["type"] = "unknown"
+                    result["rejected"] = True
+                    result["explanation"] = f"Vision check requested a clearer photo: {decision['reason']}"
+                else:
+                    meta = self.classifier.metadata.get(chosen, {})
+                    result["species"] = chosen
+                    result["scientific_name"] = meta.get("scientific_name", "")
+                    result["habitat"] = meta.get("habitat", "")
+                    result["type"] = meta.get("type", "unknown")
+                    result["explanation"] = (
+                        f"Uncertain case resolved by vision check: {chosen}. {decision['reason']}"
+                    )
+        except Exception as exc:
+            LOGGER.warning("Vision LLM escalation failed (%s); keeping classifier result.", exc)
+            result["llm_error"] = str(exc)
+            result["agent_reason"] = "llm_error_fallback"
+
+        result["total_latency_ms"] = round((time.perf_counter() - t0) * 1000.0, 2)
+        return result

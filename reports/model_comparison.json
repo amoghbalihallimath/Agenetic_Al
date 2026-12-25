@@ -1,0 +1,294 @@
+{
+  "candidates": {
+    "1nn_cosine": {
+      "val_macro_f1": 0.859,
+      "val_acc": 0.9273,
+      "val_top3": 0.9848,
+      "search_ms": 0.0114
+    },
+    "knn5_cosine": {
+      "val_macro_f1": 0.9022,
+      "val_acc": 0.9485,
+      "val_top3": 0.9727,
+      "search_ms": 0.0205
+    },
+    "centroid_cosine": {
+      "val_macro_f1": 0.8726,
+      "val_acc": 0.9364,
+      "val_top3": 0.9939,
+      "search_ms": 0.0041
+    },
+    "linear_wd0.0001_bal0": {
+      "val_macro_f1": 0.9144,
+      "val_acc": 0.9545,
+      "val_top3": 0.997,
+      "search_ms": 0.0023,
+      "weight_decay": 0.0001,
+      "class_balanced": false
+    },
+    "linear_wd0.0001_bal1": {
+      "val_macro_f1": 0.9131,
+      "val_acc": 0.9545,
+      "val_top3": 0.997,
+      "search_ms": 0.0007,
+      "weight_decay": 0.0001,
+      "class_balanced": true
+    },
+    "linear_wd0.0005_bal0": {
+      "val_macro_f1": 0.8616,
+      "val_acc": 0.9333,
+      "val_top3": 0.9939,
+      "search_ms": 0.0009,
+      "weight_decay": 0.0005,
+      "class_balanced": false
+    },
+    "linear_wd0.0005_bal1": {
+      "val_macro_f1": 0.8931,
+      "val_acc": 0.9455,
+      "val_top3": 1.0,
+      "search_ms": 0.0006,
+      "weight_decay": 0.0005,
+      "class_balanced": true
+    },
+    "linear_wd0.001_bal0": {
+      "val_macro_f1": 0.7934,
+      "val_acc": 0.9061,
+      "val_top3": 0.9909,
+      "search_ms": 0.0006,
+      "weight_decay": 0.001,
+      "class_balanced": false
+    },
+    "linear_wd0.001_bal1": {
+      "val_macro_f1": 0.874,
+      "val_acc": 0.9394,
+      "val_top3": 1.0,
+      "search_ms": 0.0007,
+      "weight_decay": 0.001,
+      "class_balanced": true
+    },
+    "linear_wd0.005_bal0": {
+      "val_macro_f1": 0.1965,
+      "val_acc": 0.6515,
+      "val_top3": 0.8455,
+      "search_ms": 0.0008,
+      "weight_decay": 0.005,
+      "class_balanced": false
+    },
+    "linear_wd0.005_bal1": {
+      "val_macro_f1": 0.8268,
+      "val_acc": 0.9212,
+      "val_top3": 0.997,
+      "search_ms": 0.0007,
+      "weight_decay": 0.005,
+      "class_balanced": true
+    },
+    "linear_wd0.01_bal0": {
+      "val_macro_f1": 0.0955,
+      "val_acc": 0.6121,
+      "val_top3": 0.7576,
+      "search_ms": 0.0007,
+      "weight_decay": 0.01,
+      "class_balanced": false
+    },
+    "linear_wd0.01_bal1": {
+      "val_macro_f1": 0.805,
+      "val_acc": 0.9091,
+      "val_top3": 0.997,
+      "search_ms": 0.0007,
+      "weight_decay": 0.01,
+      "class_balanced": true
+    }
+  },
+  "bioclip_status": "unavailable: open_clip_torch not installed and sandbox has no network access to download BioCLIP weights",
+  "selected_on_validation": "linear_wd0.0001_bal0",
+  "deployed_linear_variant": "linear_wd0.0001_bal0",
+  "calibration": {
+    "val_ece_before": 0.1358,
+    "val_ece_after": 0.0193,
+    "test_ece_after": 0.0123
+  },
+  "temperature": 0.4076,
+  "old_030_cosine_ood_proxy": {
+    "false_accept_rate": 1.0,
+    "in_dist_reject_rate": 0.0
+  },
+  "threshold_sweep": [
+    {
+      "threshold": 0.3,
+      "in_dist_correct_accept_rate": 0.9545,
+      "in_dist_reject_rate": 0.0,
+      "ood_proxy_false_accept_rate": 0.7212
+    },
+    {
+      "threshold": 0.4,
+      "in_dist_correct_accept_rate": 0.9515,
+      "in_dist_reject_rate": 0.0091,
+      "ood_proxy_false_accept_rate": 0.4667
+    },
+    {
+      "threshold": 0.5,
+      "in_dist_correct_accept_rate": 0.9455,
+      "in_dist_reject_rate": 0.0182,
+      "ood_proxy_false_accept_rate": 0.2788
+    },
+    {
+      "threshold": 0.55,
+      "in_dist_correct_accept_rate": 0.9424,
+      "in_dist_reject_rate": 0.0303,
+      "ood_proxy_false_accept_rate": 0.1848
+    },
+    {
+      "threshold": 0.6,
+      "in_dist_correct_accept_rate": 0.9303,
+      "in_dist_reject_rate": 0.0424,
+      "ood_proxy_false_accept_rate": 0.0909
+    },
+    {
+      "threshold": 0.65,
+      "in_dist_correct_accept_rate": 0.9242,
+      "in_dist_reject_rate": 0.0515,
+      "ood_proxy_false_accept_rate": 0.0636
+    },
+    {
+      "threshold": 0.7,
+      "in_dist_correct_accept_rate": 0.9091,
+      "in_dist_reject_rate": 0.0727,
+      "ood_proxy_false_accept_rate": 0.0485
+    },
+    {
+      "threshold": 0.75,
+      "in_dist_correct_accept_rate": 0.9,
+      "in_dist_reject_rate": 0.0818,
+      "ood_proxy_false_accept_rate": 0.0333
+    },
+    {
+      "threshold": 0.8,
+      "in_dist_correct_accept_rate": 0.8909,
+      "in_dist_reject_rate": 0.0939,
+      "ood_proxy_false_accept_rate": 0.0182
+    },
+    {
+      "threshold": 0.85,
+      "in_dist_correct_accept_rate": 0.8697,
+      "in_dist_reject_rate": 0.1152,
+      "ood_proxy_false_accept_rate": 0.003
+    }
+  ],
+  "chosen_threshold": 0.65,
+  "test_final": {
+    "n_samples": 323,
+    "accuracy_raw": 0.9567,
+    "top3_accuracy": 0.9876,
+    "macro_f1_raw": 0.9132,
+    "ece_calibrated": 0.0123,
+    "accuracy_on_accepted": 0.9773,
+    "overall_correct_with_reject": 0.9319,
+    "reject_rate": 0.0464,
+    "encode_ms_mean": 49.49,
+    "search_ms_mean": 0.0008,
+    "per_class": {
+      "Black Sea Sprat": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 8
+      },
+      "Gilt-Head Bream": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 9
+      },
+      "Hourse Mackerel": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 7
+      },
+      "Moon_jellyfish": {
+        "precision": 0.7,
+        "recall": 0.7,
+        "f1": 0.7,
+        "support": 10
+      },
+      "Red Mullet": {
+        "precision": 0.8571,
+        "recall": 0.8571,
+        "f1": 0.8571,
+        "support": 7
+      },
+      "Red Sea Bream": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 7
+      },
+      "Sea Bass": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 8
+      },
+      "Sea Turtle": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 29
+      },
+      "Shrimp": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 6
+      },
+      "Striped Red Mullet": {
+        "precision": 0.8571,
+        "recall": 0.8571,
+        "f1": 0.8571,
+        "support": 7
+      },
+      "Trout": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      },
+      "barrel_jellyfish": {
+        "precision": 0.6154,
+        "recall": 1.0,
+        "f1": 0.7619,
+        "support": 8
+      },
+      "blue_jellyfish": {
+        "precision": 0.8571,
+        "recall": 0.6,
+        "f1": 0.7059,
+        "support": 10
+      },
+      "compass_jellyfish": {
+        "precision": 0.8333,
+        "recall": 0.9091,
+        "f1": 0.8696,
+        "support": 11
+      },
+      "lions_mane_jellyfish": {
+        "precision": 1.0,
+        "recall": 0.9091,
+        "f1": 0.9524,
+        "support": 11
+      },
+      "mauve_stinger_jellyfish": {
+        "precision": 1.0,
+        "recall": 0.7,
+        "f1": 0.8235,
+        "support": 10
+      },
+      "octopus": {
+        "precision": 0.9942,
+        "recall": 1.0,
+        "f1": 0.9971,
+        "support": 171
+      }
+    }
+  }
+}

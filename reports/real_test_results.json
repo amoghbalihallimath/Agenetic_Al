@@ -1,0 +1,309 @@
+{
+  "in_total": 20,
+  "in_correct": 5,
+  "ood_total": 10,
+  "ood_false_accept": 9,
+  "mean_latency_ms": 68.68,
+  "details": [
+    {
+      "file": "data/real_test/in_species/Gilt-Head Bream/1.jpeg",
+      "category": "in_species",
+      "expected": "Gilt-Head Bream",
+      "predicted": "Unknown Species",
+      "score": 0.4701,
+      "score_type": "calibrated_probability",
+      "latency_ms": 54.8,
+      "correct": false
+    },
+    {
+      "file": "data/real_test/in_species/Gilt-Head Bream/2.jpeg",
+      "category": "in_species",
+      "expected": "Gilt-Head Bream",
+      "predicted": "Gilt-Head Bream",
+      "score": 0.9833,
+      "score_type": "calibrated_probability",
+      "latency_ms": 40.7,
+      "correct": true
+    },
+    {
+      "file": "data/real_test/in_species/Gilt-Head Bream/3.jpeg",
+      "category": "in_species",
+      "expected": "Gilt-Head Bream",
+      "predicted": "Gilt-Head Bream",
+      "score": 0.8087,
+      "score_type": "calibrated_probability",
+      "latency_ms": 33.7,
+      "correct": true
+    },
+    {
+      "file": "data/real_test/in_species/Hourse Mackerel/1.jpeg",
+      "category": "in_species",
+      "expected": "Hourse Mackerel",
+      "predicted": "Unknown Species",
+      "score": 0.4863,
+      "score_type": "calibrated_probability",
+      "latency_ms": 47.4,
+      "correct": false
+    },
+    {
+      "file": "data/real_test/in_species/Hourse Mackerel/2.jpeg",
+      "category": "in_species",
+      "expected": "Hourse Mackerel",
+      "predicted": "Unknown Species",
+      "score": 0.6201,
+      "score_type": "calibrated_probability",
+      "latency_ms": 41.0,
+      "correct": false
+    },
+    {
+      "file": "data/real_test/in_species/Red Mullet/1.jpeg",
+      "category": "in_species",
+      "expected": "Red Mullet",
+      "predicted": "Striped Red Mullet",
+      "score": 0.9884,
+      "score_type": "calibrated_probability",
+      "latency_ms": 42.3,
+      "correct": false
+    },
+    {
+      "file": "data/real_test/in_species/Red Mullet/2.jpeg",
+      "category": "in_species",
+      "expected": "Red Mullet",
+      "predicted": "Unknown Species",
+      "score": 0.2386,
+      "score_type": "calibrated_probability",
+      "latency_ms": 41.6,
+      "correct": false
+    },
+    {
+      "file": "data/real_test/in_species/Red Mullet/3.jpeg",
+      "category": "in_species",
+      "expected": "Red Mullet",
+      "predicted": "Unknown Species",
+      "score": 0.3478,
+      "score_type": "calibrated_probability",
+      "latency_ms": 36.3,
+      "correct": false
+    },
+    {
+      "file": "data/real_test/in_species/Red Mullet/4.jpeg",
+      "category": "in_species",
+      "expected": "Red Mullet",
+      "predicted": "Striped Red Mullet",
+      "score": 0.8368,
+      "score_type": "calibrated_probability",
+      "latency_ms": 52.2,
+      "correct": false
+    },
+    {
+      "file": "data/real_test/in_species/Sea Bass/1.jpeg",
+      "category": "in_species",
+      "expected": "Sea Bass",
+      "predicted": "Unknown Species",
+      "score": 0.5002,
+      "score_type": "calibrated_probability",
+      "latency_ms": 55.4,
+      "correct": false
+    },
+    {
+      "file": "data/real_test/in_species/Sea Bass/2.jpeg",
+      "category": "in_species",
+      "expected": "Sea Bass",
+      "predicted": "Trout",
+      "score": 0.7449,
+      "score_type": "calibrated_probability",
+      "latency_ms": 62.1,
+      "correct": false
+    },
+    {
+      "file": "data/real_test/in_species/Sea Turtle/1.jpeg",
+      "category": "in_species",
+      "expected": "Sea Turtle",
+      "predicted": "Sea Turtle",
+      "score": 0.9999,
+      "score_type": "calibrated_probability",
+      "latency_ms": 53.6,
+      "correct": true
+    },
+    {
+      "file": "data/real_test/in_species/Sea Turtle/2.jpeg",
+      "category": "in_species",
+      "expected": "Sea Turtle",
+      "predicted": "Sea Turtle",
+      "score": 0.9947,
+      "score_type": "calibrated_probability",
+      "latency_ms": 54.6,
+      "correct": true
+    },
+    {
+      "file": "data/real_test/in_species/Sea Turtle/3.jpeg",
+      "category": "in_species",
+      "expected": "Sea Turtle",
+      "predicted": "Sea Turtle",
+      "score": 1.0,
+      "score_type": "calibrated_probability",
+      "latency_ms": 50.6,
+      "correct": true
+    },
+    {
+      "file": "data/real_test/in_species/Shrimp/1.jpeg",
+      "category": "in_species",
+      "expected": "Shrimp",
+      "predicted": "octopus",
+      "score": 0.7579,
+      "score_type": "calibrated_probability",
+      "latency_ms": 57.2,
+      "correct": false
+    },
+    {
+      "file": "data/real_test/in_species/Shrimp/2.jpeg",
+      "category": "in_species",
+      "expected": "Shrimp",
+      "predicted": "octopus",
+      "score": 0.6791,
+      "score_type": "calibrated_probability",
+      "latency_ms": 51.7,
+      "correct": false
+    },
+    {
+      "file": "data/real_test/in_species/Shrimp/3.jpeg",
+      "category": "in_species",
+      "expected": "Shrimp",
+      "predicted": "Unknown Species",
+      "score": 0.5926,
+      "score_type": "calibrated_probability",
+      "latency_ms": 51.6,
+      "correct": false
+    },
+    {
+      "file": "data/real_test/in_species/Striped Red Mullet/1.jpeg",
+      "category": "in_species",
+      "expected": "Striped Red Mullet",
+      "predicted": "Unknown Species",
+      "score": 0.4195,
+      "score_type": "calibrated_probability",
+      "latency_ms": 48.0,
+      "correct": false
+    },
+    {
+      "file": "data/real_test/in_species/Striped Red Mullet/2.jpeg",
+      "category": "in_species",
+      "expected": "Striped Red Mullet",
+      "predicted": "Unknown Species",
+      "score": 0.3594,
+      "score_type": "calibrated_probability",
+      "latency_ms": 45.2,
+      "correct": false
+    },
+    {
+      "file": "data/real_test/in_species/Striped Red Mullet/3.jpeg",
+      "category": "in_species",
+      "expected": "Striped Red Mullet",
+      "predicted": "Unknown Species",
+      "score": 0.4139,
+      "score_type": "calibrated_probability",
+      "latency_ms": 45.0,
+      "correct": false
+    },
+    {
+      "file": "data/real_test/unlisted_aquatic/1.jpg",
+      "category": "unlisted_aquatic",
+      "expected": "Unknown Species",
+      "predicted": "Sea Turtle",
+      "score": 0.9978,
+      "score_type": "calibrated_probability",
+      "latency_ms": 127.1,
+      "correct": false
+    },
+    {
+      "file": "data/real_test/unlisted_aquatic/2.jpg",
+      "category": "unlisted_aquatic",
+      "expected": "Unknown Species",
+      "predicted": "Sea Turtle",
+      "score": 1.0,
+      "score_type": "calibrated_probability",
+      "latency_ms": 183.4,
+      "correct": false
+    },
+    {
+      "file": "data/real_test/unlisted_aquatic/3.jpg",
+      "category": "unlisted_aquatic",
+      "expected": "Unknown Species",
+      "predicted": "Sea Turtle",
+      "score": 0.9926,
+      "score_type": "calibrated_probability",
+      "latency_ms": 57.9,
+      "correct": false
+    },
+    {
+      "file": "data/real_test/unlisted_aquatic/4.jpg",
+      "category": "unlisted_aquatic",
+      "expected": "Unknown Species",
+      "predicted": "Sea Turtle",
+      "score": 0.9739,
+      "score_type": "calibrated_probability",
+      "latency_ms": 236.1,
+      "correct": false
+    },
+    {
+      "file": "data/real_test/unlisted_aquatic/5.jpg",
+      "category": "unlisted_aquatic",
+      "expected": "Unknown Species",
+      "predicted": "Sea Turtle",
+      "score": 0.999,
+      "score_type": "calibrated_probability",
+      "latency_ms": 266.7,
+      "correct": false
+    },
+    {
+      "file": "data/real_test/non_aquatic/1.jpeg",
+      "category": "non_aquatic",
+      "expected": "Unknown Species",
+      "predicted": "Sea Turtle",
+      "score": 0.8912,
+      "score_type": "calibrated_probability",
+      "latency_ms": 47.8,
+      "correct": false
+    },
+    {
+      "file": "data/real_test/non_aquatic/2.jpeg",
+      "category": "non_aquatic",
+      "expected": "Unknown Species",
+      "predicted": "octopus",
+      "score": 0.9934,
+      "score_type": "calibrated_probability",
+      "latency_ms": 47.5,
+      "correct": false
+    },
+    {
+      "file": "data/real_test/non_aquatic/3.jpeg",
+      "category": "non_aquatic",
+      "expected": "Unknown Species",
+      "predicted": "Sea Turtle",
+      "score": 0.9425,
+      "score_type": "calibrated_probability",
+      "latency_ms": 39.8,
+      "correct": false
+    },
+    {
+      "file": "data/real_test/non_aquatic/4.jpeg",
+      "category": "non_aquatic",
+      "expected": "Unknown Species",
+      "predicted": "Sea Turtle",
+      "score": 0.9579,
+      "score_type": "calibrated_probability",
+      "latency_ms": 51.7,
+      "correct": false
+    },
+    {
+      "file": "data/real_test/non_aquatic/5.jpeg",
+      "category": "non_aquatic",
+      "expected": "Unknown Species",
+      "predicted": "Unknown Species",
+      "score": 0.5372,
+      "score_type": "calibrated_probability",
+      "latency_ms": 37.2,
+      "correct": true
+    }
+  ]
+}

@@ -1,20 +1,41 @@
-# Python caches
+# Python & virtual environments
 __pycache__/
 *.py[cod]
-*.pyo
-
-# Virtual environments
+*$py.class
 venv/
 agentic-venv/
+.venv/
+.env
+.env.*
 
-# Data dumps / generated artifacts
-data/
-*.cache
-
-# IDE metadata
+# IDE / OS
 .vscode/
 .idea/
-
-# OS junk
-Thumbs.db
 .DS_Store
+Thumbs.db
+
+# Vendored repo (installed via pip)
+CLIP-main/
+
+# Legacy large pickle & raw datasets (do not commit to GitHub)
+species_vectors.pkl
+data/Fish_Dataset/
+data/NA_Fish_Dataset/
+data/processed/
+data/eval_features_clip.npz
+data/license.txt
+data/README.txt
+data/Segmentation_example_script.m
+
+# Keep real_test scaffold only (not raw web images)
+data/real_test/in_species/
+data/real_test/unlisted_aquatic/
+data/real_test/non_aquatic/
+
+# Legacy unused files from v1
+agent.py
+agent_tools.py
+extract_dataset_features.py
+PROJECT_DOCUMENTATION.md
+QUICK_PROJECT_SUMMARY.md
+run.txt

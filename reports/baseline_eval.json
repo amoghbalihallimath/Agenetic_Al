@@ -1,0 +1,269 @@
+{
+  "model": "CLIP ViT-B/32 1-NN cosine similarity",
+  "index_file": "data/reference_vectors.npz",
+  "n_reference": 1529,
+  "validation": {
+    "n_samples": 330,
+    "accuracy": 0.9273,
+    "top3_accuracy": 0.9848,
+    "macro_f1": 0.859,
+    "per_class": {
+      "Black Sea Sprat": {
+        "precision": 1.0,
+        "recall": 0.875,
+        "f1": 0.9333,
+        "support": 8
+      },
+      "Gilt-Head Bream": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 8
+      },
+      "Hourse Mackerel": {
+        "precision": 0.875,
+        "recall": 1.0,
+        "f1": 0.9333,
+        "support": 7
+      },
+      "Moon_jellyfish": {
+        "precision": 0.5,
+        "recall": 0.4545,
+        "f1": 0.4762,
+        "support": 11
+      },
+      "Red Mullet": {
+        "precision": 0.875,
+        "recall": 1.0,
+        "f1": 0.9333,
+        "support": 7
+      },
+      "Red Sea Bream": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 7
+      },
+      "Sea Bass": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 8
+      },
+      "Sea Turtle": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 30
+      },
+      "Shrimp": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 6
+      },
+      "Striped Red Mullet": {
+        "precision": 1.0,
+        "recall": 0.9091,
+        "f1": 0.9524,
+        "support": 11
+      },
+      "Trout": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      },
+      "barrel_jellyfish": {
+        "precision": 0.8571,
+        "recall": 0.75,
+        "f1": 0.8,
+        "support": 8
+      },
+      "blue_jellyfish": {
+        "precision": 0.4444,
+        "recall": 0.4,
+        "f1": 0.4211,
+        "support": 10
+      },
+      "compass_jellyfish": {
+        "precision": 0.75,
+        "recall": 0.6,
+        "f1": 0.6667,
+        "support": 10
+      },
+      "lions_mane_jellyfish": {
+        "precision": 0.7333,
+        "recall": 1.0,
+        "f1": 0.8462,
+        "support": 11
+      },
+      "mauve_stinger_jellyfish": {
+        "precision": 0.6154,
+        "recall": 0.6667,
+        "f1": 0.64,
+        "support": 12
+      },
+      "octopus": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 172
+      }
+    },
+    "classes": [
+      "Black Sea Sprat",
+      "Gilt-Head Bream",
+      "Hourse Mackerel",
+      "Moon_jellyfish",
+      "Red Mullet",
+      "Red Sea Bream",
+      "Sea Bass",
+      "Sea Turtle",
+      "Shrimp",
+      "Striped Red Mullet",
+      "Trout",
+      "barrel_jellyfish",
+      "blue_jellyfish",
+      "compass_jellyfish",
+      "lions_mane_jellyfish",
+      "mauve_stinger_jellyfish",
+      "octopus"
+    ],
+    "encode_ms_mean": 51.86,
+    "search_ms_mean": 0.141,
+    "total_ms_p95": 104.83
+  },
+  "test": {
+    "n_samples": 323,
+    "accuracy": 0.9288,
+    "top3_accuracy": 0.9845,
+    "macro_f1": 0.8619,
+    "per_class": {
+      "Black Sea Sprat": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 8
+      },
+      "Gilt-Head Bream": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 9
+      },
+      "Hourse Mackerel": {
+        "precision": 0.875,
+        "recall": 1.0,
+        "f1": 0.9333,
+        "support": 7
+      },
+      "Moon_jellyfish": {
+        "precision": 0.625,
+        "recall": 0.5,
+        "f1": 0.5556,
+        "support": 10
+      },
+      "Red Mullet": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 7
+      },
+      "Red Sea Bream": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 7
+      },
+      "Sea Bass": {
+        "precision": 1.0,
+        "recall": 0.875,
+        "f1": 0.9333,
+        "support": 8
+      },
+      "Sea Turtle": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 29
+      },
+      "Shrimp": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 6
+      },
+      "Striped Red Mullet": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 7
+      },
+      "Trout": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      },
+      "barrel_jellyfish": {
+        "precision": 0.6364,
+        "recall": 0.875,
+        "f1": 0.7368,
+        "support": 8
+      },
+      "blue_jellyfish": {
+        "precision": 0.5556,
+        "recall": 0.5,
+        "f1": 0.5263,
+        "support": 10
+      },
+      "compass_jellyfish": {
+        "precision": 0.6154,
+        "recall": 0.7273,
+        "f1": 0.6667,
+        "support": 11
+      },
+      "lions_mane_jellyfish": {
+        "precision": 0.7778,
+        "recall": 0.6364,
+        "f1": 0.7,
+        "support": 11
+      },
+      "mauve_stinger_jellyfish": {
+        "precision": 0.6,
+        "recall": 0.6,
+        "f1": 0.6,
+        "support": 10
+      },
+      "octopus": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 171
+      }
+    },
+    "classes": [
+      "Black Sea Sprat",
+      "Gilt-Head Bream",
+      "Hourse Mackerel",
+      "Moon_jellyfish",
+      "Red Mullet",
+      "Red Sea Bream",
+      "Sea Bass",
+      "Sea Turtle",
+      "Shrimp",
+      "Striped Red Mullet",
+      "Trout",
+      "barrel_jellyfish",
+      "blue_jellyfish",
+      "compass_jellyfish",
+      "lions_mane_jellyfish",
+      "mauve_stinger_jellyfish",
+      "octopus"
+    ],
+    "encode_ms_mean": 49.49,
+    "search_ms_mean": 0.127,
+    "total_ms_p95": 104.91
+  }
+}

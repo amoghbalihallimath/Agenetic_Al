@@ -1,0 +1,9 @@
+{
+  "model": "BioCLIP (hf-hub:imageomics/bioclip) zero-shot + negative-prompt OOD gate",
+  "id_test_acc": 0.3498,
+  "id_test_macro_f1": 0.586,
+  "in_correct": 16,
+  "in_total": 20,
+  "ood_false_accept": 1,
+  "ood_total": 10
+}

@@ -1,0 +1,121 @@
+{
+  "n_real_in": 20,
+  "n_real_ood": 10,
+  "ood_detectors": {
+    "linear_softmax_maxprob": {
+      "auroc": 0.21,
+      "fpr_at_95_tpr": 1.0,
+      "in_mean": 0.6621,
+      "ood_mean": 0.9285
+    },
+    "linear_energy_score": {
+      "auroc": 0.2,
+      "fpr_at_95_tpr": 1.0,
+      "in_mean": 2.9136,
+      "ood_mean": 3.9282
+    },
+    "clip_1nn_max_cosine": {
+      "auroc": 0.54,
+      "fpr_at_95_tpr": 1.0,
+      "in_mean": 0.8287,
+      "ood_mean": 0.8234
+    },
+    "clip_mahalanobis_negdist": {
+      "auroc": 0.565,
+      "fpr_at_95_tpr": 1.0,
+      "in_mean": -5.5988,
+      "ood_mean": -5.7929
+    },
+    "clip_zeroshot_neg_margin": {
+      "auroc": 0.94,
+      "fpr_at_95_tpr": 0.1,
+      "in_mean": 0.0467,
+      "ood_mean": -0.0446
+    }
+  },
+  "confidence_intervals_95": {
+    "baseline_1nn_id_test": {
+      "k": 300,
+      "n": 323,
+      "acc": 0.9288,
+      "ci95": [
+        0.8954,
+        0.9521
+      ]
+    },
+    "linear_id_test_raw": {
+      "k": 309,
+      "n": 323,
+      "acc": 0.9567,
+      "ci95": [
+        0.9286,
+        0.974
+      ]
+    },
+    "linear_real_in_species": {
+      "k": 5,
+      "n": 20,
+      "acc": 0.25,
+      "ci95": [
+        0.1119,
+        0.4687
+      ]
+    },
+    "zeroshot_real_in_species": {
+      "k": 14,
+      "n": 20,
+      "acc": 0.7,
+      "ci95": [
+        0.481,
+        0.8545
+      ]
+    },
+    "zeroshot_real_ood_reject": {
+      "k": 9,
+      "n": 10,
+      "acc": 0.9,
+      "ci95": [
+        0.5958,
+        0.9821
+      ]
+    }
+  },
+  "jellyfish_linear_test": {
+    "Moon_jellyfish": {
+      "precision": 0.7,
+      "recall": 0.7,
+      "f1": 0.7,
+      "support": 10
+    },
+    "barrel_jellyfish": {
+      "precision": 0.6154,
+      "recall": 1.0,
+      "f1": 0.7619,
+      "support": 8
+    },
+    "blue_jellyfish": {
+      "precision": 0.8571,
+      "recall": 0.6,
+      "f1": 0.7059,
+      "support": 10
+    },
+    "compass_jellyfish": {
+      "precision": 0.8333,
+      "recall": 0.9091,
+      "f1": 0.8696,
+      "support": 11
+    },
+    "lions_mane_jellyfish": {
+      "precision": 1.0,
+      "recall": 0.9091,
+      "f1": 0.9524,
+      "support": 11
+    },
+    "mauve_stinger_jellyfish": {
+      "precision": 1.0,
+      "recall": 0.7,
+      "f1": 0.8235,
+      "support": 10
+    }
+  }
+}

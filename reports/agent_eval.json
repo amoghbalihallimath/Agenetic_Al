@@ -1,0 +1,19 @@
+{
+  "n_test": 323,
+  "without_agent": {
+    "overall_correct": 301,
+    "accuracy_with_reject": 0.9319,
+    "rejected_count": 15,
+    "uncertain_count": 9,
+    "escalation_rate": 0.0279,
+    "mean_latency_ms": 49.52
+  },
+  "with_agent": {
+    "overall_correct": 301,
+    "accuracy_with_reject": 0.9319,
+    "escalated_count": 9,
+    "llm_failures": 9,
+    "first_llm_error": "No module named 'ollama'",
+    "mean_latency_ms": 49.59
+  }
+}
